@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Franklin — Web3 Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080C10;
+      --surface:   #0E1419;
+      --border:    #1C2530;
+      --accent:    #00E5C3;
+      --accent2:   #7B61FF;
+      --text:      #E8EDF2;
+      --muted:     #5A6A7A;
+      --chain-sol: #9945FF;
+      --chain-evm: #627EEA;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,195,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,195,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(8,12,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 40px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    .chain-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 3px;
+      border: 1px solid;
+    }
+
+    .badge-sol { color: var(--chain-sol); border-color: var(--chain-sol); background: rgba(153,69,255,0.08); }
+    .badge-evm { color: var(--chain-evm); border-color: var(--chain-evm); background: rgba(98,126,234,0.08); }
+    .badge-ai  { color: var(--accent);    border-color: var(--accent);    background: rgba(0,229,195,0.08); }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-chain {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .project-chain.sol { color: var(--chain-sol); }
+    .project-chain.evm { color: var(--chain-evm); }
+    .project-chain.multi { color: var(--accent); }
+
+    .project-name {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .project-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-link::after { content: '↗'; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-group h4 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-tag {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--border);
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item:hover { color: var(--accent); }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      section { padding: 60px 20px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">franklin.dev</span>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <p class="hero-eyebrow">Web3 Developer · Germany</p>
+    <h1>Building across<br /><span>every chain.</span></h1>
+    <p class="hero-sub">
+      I ship DeFi tooling, DEX aggregators, and AI agents on Solana and EVM — independently, under deadline, from anywhere.
+    </p>
+    <div class="chain-badges">
+      <span class="badge badge-sol">Solana</span>
+      <span class="badge badge-evm">EVM / HashKey</span>
+      <span class="badge badge-ai">AI Agents</span>
+      <span class="badge badge-evm">Anchor · Rust</span>
+      <span class="badge badge-sol">Raydium · Orca</span>
+      <span class="badge badge-ai">React · Vite</span>
+    </div>
+    <div class="hero-cta">
+      <a href="https://github.com/nchedochukwugini" target="_blank" class="btn btn-primary">GitHub</a>
+      <a href="#projects" class="btn btn-ghost">View Projects</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-grid">
+
+      <a href="https://gesna.vercel.app" target="_blank" class="project-card">
+        <span class="project-chain sol">Solana</span>
+        <div class="project-name">GESNA</div>
+        <p class="project-desc">Live Solana DEX aggregator using Raydium SDK v2, React 19, Vite, and Helius RPC. Deployed and production-ready.</p>
+        <span class="project-link">gesna.vercel.app</span>
+      </a>
+
+      <a href="https://hashswap-neon.vercel.app" target="_blank" class="project-card">
+        <span class="project-chain evm">HashKey Chain</span>
+        <div class="project-name">HashSwap</div>
+        <p class="project-desc">DEX aggregator on HashKey Chain (Chain ID 177) with a verified on-chain router and live frontend.</p>
+        <span class="project-link">hashswap-neon.vercel.app</span>
+      </a>
+
+      <a href="https://github.com/nchedochukwugini/position-manager-skill" target="_blank" class="project-card">
+        <span class="project-chain sol">Solana · AI</span>
+        <div class="project-name">Position Manager Skill</div>
+        <p class="project-desc">AI Kit skill for Solana position management — contributed as part of the Superteam Brasil bounty program.</p>
+        <span class="project-link">GitHub</span>
+      </a>
+
+      <a href="https://github.com/mattlyn001/hsk-guardian" target="_blank" class="project-card">
+        <span class="project-chain evm">HashKey Testnet</span>
+        <div class="project-name">HSK Guardian</div>
+        <p class="project-desc">AI DeFi agent on HashKey Chain using Llama 3.3 70B via OpenRouter and live HSK price feeds. Built for DoraHacks.</p>
+        <span class="project-link">GitHub</span>
+      </a>
+
+      <a href="https://github.com/mattlyn001/cryptosage" target="_blank" class="project-card">
+        <span class="project-chain multi">Stellar · AI</span>
+        <div class="project-name">CryptoSage</div>
+        <p class="project-desc">AI crypto analysis agent paywalled with x402 on Stellar testnet. Built for the Stellar Hacks: Agents hackathon.</p>
+        <span class="project-link">GitHub</span>
+      </a>
+
+      <a href="https://github.com/mattlyn001/franklincritic" target="_blank" class="project-card">
+        <span class="project-chain multi">AI · Music</span>
+        <div class="project-name">FranklinCritic</div>
+        <p class="project-desc">AI music critic agent using OpenClaw with audiera-lyrics and audiera-music skills. Built for the Audiera Agent-Native Challenge.</p>
+        <span class="project-link">GitHub</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Solana</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Anchor</span>
+          <span class="skill-tag">Rust</span>
+          <span class="skill-tag">Raydium SDK</span>
+          <span class="skill-tag">Orca</span>
+          <span class="skill-tag">Meteora</span>
+          <span class="skill-tag">Helius</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>EVM</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Solidity</span>
+          <span class="skill-tag">Foundry</span>
+          <span class="skill-tag">Hardhat</span>
+          <span class="skill-tag">Ethers.js</span>
+          <span class="skill-tag">Permit2</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>AI / Agents</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">ElizaOS</span>
+          <span class="skill-tag">OpenRouter</span>
+          <span class="skill-tag">MCP Skills</span>
+          <span class="skill-tag">LLM APIs</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Frontend</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">React 19</span>
+          <span class="skill-tag">Vite</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Node.js</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-row">
+      <a href="https://github.com/nchedochukwugini" target="_blank" class="contact-item">
+        <div class="contact-icon">⌥</div>
+        github.com/nchedochukwugini
+      </a>
+      <a href="https://x.com/_benjamin_ja" target="_blank" class="contact-item">
+        <div class="contact-icon">𝕏</div>
+        @_benjamin_ja
+      </a>
+      <a href="mailto:njokumattlyn@gmail.com" class="contact-item">
+        <div class="contact-icon">✉</div>
+        njokumattlyn@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Built by Franklin · Germany · 2026
+  </footer>
+
+</body>
+</html>
